@@ -1,0 +1,9 @@
+config ZMK_RGB_IDLE_POWER_CUT
+    bool "Cut LED power while idle without changing the saved underglow state"
+    depends on ZMK_RGB_UNDERGLOW && ZMK_RGB_UNDERGLOW_EXT_POWER
+    help
+      ZMK's own CONFIG_ZMK_RGB_UNDERGLOW_AUTO_OFF_IDLE saves "off" to flash,
+      so LEDs come back off after deep sleep. This instead drives the
+      ext-power control pin directly when the keyboard goes idle and restores
+      it on the next keypress. Nothing is written to flash.
+      Use with CONFIG_ZMK_RGB_UNDERGLOW_AUTO_OFF_IDLE=n.

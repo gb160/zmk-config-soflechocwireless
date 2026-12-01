@@ -1,0 +1,4 @@
+name: rgb-idle-power-cut
+build:
+  cmake: .
+  kconfig: Kconfig
